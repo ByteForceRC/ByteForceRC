@@ -45,6 +45,93 @@ section{padding:55px 6%}
 footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-height:1.7}
 .vacio{text-align:center;color:#64748b;padding:14px}
 @media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav a{font-size:13px}.hero{padding:65px 18px}section{padding:42px 5%}.titulo{font-size:26px}}
+
+:root{--bg:#f3f6fa;--surface:#fff;--ink:#172033;--muted:#64748b;--blue:#168cff;--navy:#081222;--line:#dce5ef}
+body{background:var(--bg);color:var(--ink);transition:background .25s,color .25s}
+header{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 8px 28px #071a3210}
+nav a{transition:color .2s}
+.hero{background:radial-gradient(circle at 80% 20%,#168cff55,transparent 30%),linear-gradient(120deg,#050b18,#0b2345 55%,#075b91);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #5bbcff33;border-radius:50%;right:-100px;bottom:-230px;box-shadow:0 0 0 35px #5bbcff0b,0 0 0 70px #5bbcff08;pointer-events:none}
+.btn{background:linear-gradient(135deg,#168cff,#0865bd);box-shadow:0 8px 20px #087bd533;transition:transform .2s,filter .2s}
+.btn:hover{background:linear-gradient(135deg,#36a0ff,#0872ce);transform:translateY(-2px);filter:brightness(1.04)}
+.producto,.servicio,.carrito,.asesor-panel{background:var(--surface);border:1px solid var(--line);box-shadow:0 12px 32px #10243a0c}
+.producto{position:relative;border-radius:16px}
+.producto:hover{transform:translateY(-7px);box-shadow:0 18px 38px #10243a1a}
+.producto img{background:#e8eef6}
+.producto .descripcion,.subtitulo{color:var(--muted)}
+.filtros{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:-10px auto 28px}
+.filtro,.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:700;transition:.2s}
+.filtro:hover,.filtro.activo{background:#0c72cf;color:#fff;border-color:#0c72cf}
+.fav-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#64748b;font-size:20px;cursor:pointer;box-shadow:0 4px 14px #0002}
+.fav-btn.es-favorito{color:#ef476f}
+.asesor{background:linear-gradient(135deg,#e8f4ff,#f7fbff)}
+.asesor-panel{max-width:620px;margin:auto;padding:28px;border-radius:18px;display:grid;gap:12px}
+.asesor-panel label{font-weight:700;margin-top:5px}
+.asesor-panel select{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:15px}
+.asesor-panel .btn{margin-top:8px}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:white;background:#20c766;font-size:31px;box-shadow:0 8px 24px #0003;transition:transform .2s}
+.whatsapp-float:hover{transform:scale(1.08)}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#101d35;color:white;padding:13px 20px;border-radius:10px;z-index:50;box-shadow:0 8px 28px #0003;transition:.25s}
+.toast.visible{opacity:1;transform:translate(-50%,0)}
+.item-carrito{color:var(--ink)}
+.contacto{background:linear-gradient(135deg,#081222,#0b3158)}
+footer{background:#050b15}
+body.dark{--bg:#080f1d;--surface:#111d30;--ink:#e8f1ff;--muted:#a6b5c9;--line:#263852;background:var(--bg);color:var(--ink)}
+body.dark header{background:rgba(10,19,34,.94)}
+body.dark .servicios,body.dark .asesor{background:#0d192b}
+body.dark .producto img{background:#1a2940}
+body.dark .busqueda{background:#111d30;color:#e8f1ff;border-color:#31435d}
+body.dark .filtro,body.dark .theme-toggle{background:#111d30;color:#e8f1ff;border-color:#31435d}
+body.dark .filtro.activo{background:#0c72cf;color:white}
+body.dark .fav-btn{background:#1b2a40}
+@media(max-width:650px){.asesor-panel{padding:20px}.whatsapp-float{width:54px;height:54px;right:15px;bottom:15px}}
+
+
+.radar-section{background:linear-gradient(135deg,#071426,#0a2442 58%,#073c63);color:#f4f8ff;position:relative;overflow:hidden}
+.radar-section .titulo{color:#fff;margin-bottom:12px}
+.radar-section .subtitulo{color:#b7cce2}
+.radar-kicker{text-align:center;color:#5db9ff;font-size:11px;letter-spacing:3px;font-weight:800;margin-bottom:12px}
+.radar-layout{max-width:1050px;margin:34px auto 0;display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.radar-form,.radar-result{border:1px solid #ffffff20;border-radius:20px;padding:26px;background:#ffffff0b;backdrop-filter:blur(12px)}
+.radar-step{display:flex;gap:13px;align-items:center;margin:3px 0 15px}
+.radar-step>span{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#168cff;color:white;font-weight:900}
+.radar-step strong,.radar-step small{display:block}
+.radar-step small{color:#a9bfd7;margin-top:3px}
+.radar-options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:25px}
+.radar-option{display:flex;align-items:center;gap:8px;border:1px solid #ffffff25;border-radius:11px;padding:12px;cursor:pointer;font-size:12px;min-height:58px;background:#ffffff08}
+.radar-option:has(input:checked){border-color:#38a5ff;background:#168cff24;box-shadow:inset 0 0 0 1px #168cff}
+.radar-option input{accent-color:#168cff}
+.radar-option span{font-size:20px}
+.radar-label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#dbeafe}
+.radar-form select{width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff30;background:#102945;color:#fff}
+.radar-submit{width:100%;margin-top:20px;padding:15px}
+.radar-privacy{font-size:11px;color:#9db3ca;text-align:center;margin-top:12px}
+.radar-result{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:480px;padding:32px}
+.radar-orbit{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;border:1px solid #36aaff;box-shadow:0 0 0 12px #168cff13,0 0 45px #168cff35;margin-bottom:24px;position:relative}
+.radar-orbit:before,.radar-orbit:after{content:"";position:absolute;inset:-12px;border:1px dashed #4ab5ff66;border-radius:50%;animation:radarSpin 18s linear infinite}
+.radar-orbit:after{inset:-24px;animation-direction:reverse;animation-duration:28s}
+.radar-orbit span{font-size:30px;font-weight:900;letter-spacing:-2px;color:#69c2ff}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.radar-placeholder-title{font-size:23px;font-weight:800;margin-bottom:10px}
+.radar-result>p{color:#b7cce2;line-height:1.6;max-width:390px}
+.radar-mini-tags{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.radar-mini-tags span{font-size:10px;padding:7px 10px;border:1px solid #ffffff25;border-radius:30px;color:#c8def5}
+.radar-result.has-result{align-items:stretch;text-align:left;justify-content:flex-start}
+.radar-result.has-result .radar-orbit{width:70px;height:70px;margin:0 auto 17px}
+.radar-result.has-result .radar-orbit:before{inset:-7px}
+.radar-result.has-result .radar-orbit:after{inset:-14px}
+.radar-result.has-result .radar-orbit span{font-size:21px}
+.radar-result.has-result .radar-placeholder-title{text-align:center;font-size:21px}
+.radar-result.has-result>p{text-align:center;max-width:none}
+.radar-priority{background:#168cff20;border:1px solid #168cff65;padding:16px;border-radius:13px;margin:12px 0}
+.radar-priority strong{display:block;color:#80c8ff;margin-bottom:7px}
+.radar-next{padding:15px 0;border-bottom:1px solid #ffffff20;color:#d6e5f5;line-height:1.55;font-size:13px}
+.radar-next b{color:#fff}
+.radar-disclaimer{font-size:11px!important;color:#9db3ca!important;margin:14px 0}
+.radar-wa{display:block;text-align:center;margin-top:8px}
+@media(max-width:760px){.radar-layout{grid-template-columns:1fr}.radar-result{min-height:350px}.radar-form,.radar-result{padding:20px}}
+@media(max-width:430px){.radar-options{grid-template-columns:1fr}.radar-option{min-height:48px}}
+
 </style>
 </head>
 <body>
@@ -52,9 +139,9 @@ footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-heig
   <a class="logo" href="#inicio" aria-label="BYTEFORCE inicio"><img src="data:image/webp;base64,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" alt="BYTEFORCE"></a>
   <nav>
     <a href="#inicio">Inicio</a><a href="#productos">Productos</a>
-    <a href="#servicios">Servicio técnico</a>
+    <a href="#radar">Radar PC</a><a href="#asesor">Asesoría</a><a href="#servicios">Servicio técnico</a>
     <a href="#carrito">🛒 Carrito (<span id="contador">0</span>)</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#contacto">Contacto</a><button class="theme-toggle" id="themeToggle" onclick="alternarTema()" aria-label="Cambiar tema">☾</button>
   </nav>
 </header>
 
@@ -68,48 +155,111 @@ footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-heig
 <section id="productos">
   <h2 class="titulo">💻 Productos para tu PC</h2>
   <p class="subtitulo">Explora nuestro catálogo de accesorios y componentes.</p>
-  <input class="busqueda" id="buscador" type="search" placeholder="Buscar un producto..." oninput="buscarProductos()">
+  <input class="busqueda" id="buscador" type="search" placeholder="Buscar un producto..." oninput="buscarProductos()" aria-label="Buscar productos">
+   <div class="filtros" role="group" aria-label="Filtrar productos">
+     <button class="filtro activo" data-filtro="todos" onclick="filtrarCategoria('todos')">Todos</button>
+     <button class="filtro" data-filtro="perifericos" onclick="filtrarCategoria('perifericos')">Periféricos</button>
+     <button class="filtro" data-filtro="componentes" onclick="filtrarCategoria('componentes')">Componentes</button>
+     <button class="filtro" data-filtro="pantallas" onclick="filtrarCategoria('pantallas')">Pantallas</button>
+     <button class="filtro" data-filtro="favoritos" onclick="filtrarCategoria('favoritos')">♥ Favoritos</button>
+   </div>
   <div class="productos" id="lista-productos">
-    <article class="producto" data-nombre="teclado gamer rgb">
+    <article class="producto" data-nombre="teclado gamer rgb" data-categoria="perifericos">
       <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado para computadora">
       <h3>Teclado Gamer RGB</h3><div class="descripcion">Teclado para jugar y trabajar.</div><div class="precio">S/ 85.00</div>
       <button class="btn" onclick="agregar('Teclado Gamer RGB',85)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="mouse gamer">
+    <article class="producto" data-nombre="mouse gamer" data-categoria="perifericos">
       <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80" alt="Mouse para computadora">
       <h3>Mouse Gamer</h3><div class="descripcion">Mouse cómodo y preciso.</div><div class="precio">S/ 45.00</div>
       <button class="btn" onclick="agregar('Mouse Gamer',45)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="audifonos gamer">
+    <article class="producto" data-nombre="audifonos gamer" data-categoria="perifericos">
       <img src="https://placehold.co/700x400/e2e8f0/172033?text=Audifonos+Gamer" alt="Audífonos gamer" onerror="this.onerror=null;this.src='https://placehold.co/700x400/e2e8f0/172033?text=Audifonos+Gamer'">
       <h3>Audífonos Gamer</h3><div class="descripcion">Audífonos para juegos y llamadas.</div><div class="precio">S/ 75.00</div>
       <button class="btn" onclick="agregar('Audífonos Gamer',75)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="memoria ram 8gb">
+    <article class="producto" data-nombre="memoria ram 8gb" data-categoria="componentes">
       <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=700&q=80" alt="Memoria RAM">
       <h3>Memoria RAM 8GB</h3><div class="descripcion">Componente para ampliar memoria.</div><div class="precio">S/ 110.00</div>
       <button class="btn" onclick="agregar('Memoria RAM 8GB',110)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="disco ssd 480gb">
+    <article class="producto" data-nombre="disco ssd 480gb" data-categoria="componentes">
       <img src="https://images.unsplash.com/photo-1597872200969-2b65d?auto=format&fit=crop&w=700&q=80" alt="Unidad de almacenamiento SSD" onerror="this.onerror=null;this.src='https://placehold.co/700x400/e2e8f0/172033?text=Disco+SSD'">
       <h3>Disco SSD 480GB</h3><div class="descripcion">Almacenamiento para tu computadora.</div><div class="precio">S/ 145.00</div>
       <button class="btn" onclick="agregar('Disco SSD 480GB',145)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="monitor led 22 pulgadas">
+    <article class="producto" data-nombre="monitor led 22 pulgadas" data-categoria="pantallas">
       <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80" alt="Monitor de computadora">
       <h3>Monitor LED 22"</h3><div class="descripcion">Pantalla para estudio y trabajo.</div><div class="precio">S/ 390.00</div>
       <button class="btn" onclick="agregar('Monitor LED 22 pulgadas',390)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="parlantes pc">
+    <article class="producto" data-nombre="parlantes pc" data-categoria="perifericos">
       <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80" alt="Parlantes de audio">
       <h3>Parlantes para PC</h3><div class="descripcion">Audio para música y contenido multimedia.</div><div class="precio">S/ 55.00</div>
       <button class="btn" onclick="agregar('Parlantes para PC',55)">Agregar al carrito</button>
     </article>
-    <article class="producto" data-nombre="camara webcam hd">
+    <article class="producto" data-nombre="camara webcam hd" data-categoria="perifericos">
       <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80" alt="Cámara web">
       <h3>Cámara Web HD</h3><div class="descripcion">Cámara para videollamadas y clases.</div><div class="precio">S/ 95.00</div>
       <button class="btn" onclick="agregar('Cámara Web HD',95)">Agregar al carrito</button>
     </article>
+  </div>
+</section>
+
+
+<section class="radar-section" id="radar">
+  <div class="radar-kicker">BYTEFORCE LABS · HERRAMIENTA EXCLUSIVA</div>
+  <h2 class="titulo">🧠 Radar de rendimiento BYTEFORCE</h2>
+  <p class="subtitulo">Descubre qué puede estar frenando tu PC y recibe un plan de mejora pensado para tu caso.</p>
+  <div class="radar-layout">
+    <div class="radar-form">
+      <div class="radar-step"><span>01</span><div><strong>¿Qué problema notas?</strong><small>Elige el síntoma más frecuente.</small></div></div>
+      <div class="radar-options" id="radarProblemas">
+        <label class="radar-option"><input type="radio" name="radarProblema" value="lenta" checked><span>🐢</span><b>Mi PC está lenta</b></label>
+        <label class="radar-option"><input type="radio" name="radarProblema" value="juegos"><span>🎮</span><b>Los juegos van con pocos FPS</b></label>
+        <label class="radar-option"><input type="radio" name="radarProblema" value="bloqueos"><span>🧊</span><b>Se congela o se bloquea</b></label>
+        <label class="radar-option"><input type="radio" name="radarProblema" value="temperatura"><span>🔥</span><b>Se calienta o hace mucho ruido</b></label>
+        <label class="radar-option"><input type="radio" name="radarProblema" value="espacio"><span>💾</span><b>Me estoy quedando sin espacio</b></label>
+      </div>
+      <div class="radar-step"><span>02</span><div><strong>Cuéntanos un poco de tu equipo</strong><small>No necesitas saber especificaciones exactas.</small></div></div>
+      <label class="radar-label" for="radarRam">Memoria RAM</label>
+      <select id="radarRam"><option value="4">4 GB o menos</option><option value="8" selected>8 GB</option><option value="16">16 GB</option><option value="32">32 GB o más</option><option value="desconocido">No lo sé</option></select>
+      <label class="radar-label" for="radarDisco">Tipo de almacenamiento</label>
+      <select id="radarDisco"><option value="hdd">Disco duro (HDD)</option><option value="ssd">SSD</option><option value="desconocido" selected>No lo sé</option></select>
+      <label class="radar-label" for="radarEdad">Antigüedad aproximada</label>
+      <select id="radarEdad"><option value="1">Menos de 2 años</option><option value="3" selected>Entre 2 y 5 años</option><option value="6">Más de 5 años</option></select>
+      <button class="btn radar-submit" onclick="ejecutarRadar()">Analizar mi PC <span>→</span></button>
+      <p class="radar-privacy">🔒 El análisis se realiza en esta página. No recopilamos tus respuestas.</p>
+    </div>
+    <div class="radar-result" id="radarResultado" aria-live="polite">
+      <div class="radar-orbit"><span>BF</span></div>
+      <div class="radar-placeholder-title">Tu PC tiene una historia que contar.</div>
+      <p>Responde las preguntas y el Radar preparará una primera ruta de mejora para tu equipo.</p>
+      <div class="radar-mini-tags"><span>Diagnóstico guiado</span><span>Plan de mejora</span><span>Asesoría humana</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="asesor" id="asesor">
+  <h2 class="titulo">🤖 Asesor BYTEFORCE</h2>
+  <p class="subtitulo">Cuéntanos qué necesitas y tu presupuesto. Te ayudamos a elegir tu próxima PC.</p>
+  <div class="asesor-panel">
+    <label for="uso">¿Para qué necesitas tu PC?</label>
+    <select id="uso">
+      <option value="gaming">Gaming y streaming</option>
+      <option value="estudio">Estudio y oficina</option>
+      <option value="diseno">Diseño y edición</option>
+      <option value="uso general">Uso general</option>
+    </select>
+    <label for="presupuesto">¿Cuál es tu presupuesto aproximado?</label>
+    <select id="presupuesto">
+      <option value="menos de S/ 1,500">Menos de S/ 1,500</option>
+      <option value="S/ 1,500 a S/ 2,500">S/ 1,500 a S/ 2,500</option>
+      <option value="S/ 2,500 a S/ 4,000">S/ 2,500 a S/ 4,000</option>
+      <option value="más de S/ 4,000">Más de S/ 4,000</option>
+    </select>
+    <button class="btn" onclick="asesorar()">Recibir asesoría por WhatsApp</button>
   </div>
 </section>
 
@@ -142,6 +292,8 @@ footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-heig
   <a class="btn" href="https://wa.me/51912639687" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
 </section>
 </main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<a class="whatsapp-float" href="https://wa.me/51912639687" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">☏</a>
 
 <footer>
   <p>© 2026 BYTEFORCE - Tienda virtual de artículos para PC.</p>
@@ -149,18 +301,29 @@ footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-heig
 </footer>
 
 <script>
+
 let carrito = [];
+let categoriaActual = "todos";
+let favoritos = JSON.parse(localStorage.getItem("byteforce_favoritos") || "[]");
+
+function mostrarToast(mensaje) {
+  const toast = document.getElementById("toast");
+  toast.textContent = mensaje;
+  toast.classList.add("visible");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2400);
+}
 
 function agregar(nombre, precio) {
   carrito.push({nombre, precio});
   actualizarCarrito();
+  mostrarToast(nombre + " agregado al carrito");
 }
 
 function actualizarCarrito() {
   const contenido = document.getElementById("contenido-carrito");
   let suma = 0;
   contenido.innerHTML = "";
-
   if (carrito.length === 0) {
     contenido.textContent = "Tu carrito está vacío.";
     contenido.className = "vacio";
@@ -180,14 +343,15 @@ function actualizarCarrito() {
       contenido.appendChild(fila);
     });
   }
-
   document.getElementById("total").textContent = suma.toFixed(2);
   document.getElementById("contador").textContent = carrito.length;
 }
 
 function eliminar(index) {
+  const quitado = carrito[index];
   carrito.splice(index, 1);
   actualizarCarrito();
+  if (quitado) mostrarToast(quitado.nombre + " quitado del carrito");
 }
 
 function comprar() {
@@ -196,29 +360,158 @@ function comprar() {
     return;
   }
   let suma = 0;
-  let mensaje = "Hola BYTEFORCE, deseo realizar este pedido:\n";
+  let mensaje = "Hola BYTEFORCE, deseo realizar este pedido:
+";
   carrito.forEach(producto => {
-    mensaje += "- " + producto.nombre + ": S/ " + producto.precio.toFixed(2) + "\n";
+    mensaje += "- " + producto.nombre + ": S/ " + producto.precio.toFixed(2) + "
+";
     suma += producto.precio;
   });
-  mensaje += "\nTotal: S/ " + suma.toFixed(2);
+  mensaje += "
+Total: S/ " + suma.toFixed(2);
   window.open("https://wa.me/51912639687?text=" + encodeURIComponent(mensaje), "_blank");
 }
 
 function contratarServicio(nombre, precio, detalle) {
   const mensaje = "Hola BYTEFORCE, estoy interesado(a) en el servicio: " + nombre +
-    ".\nPrecio publicado: " + precio +
-    ".\n" + detalle +
-    "\n¿Podrían brindarme más información y ayudarme a coordinar una atención?";
+    ".
+Precio publicado: " + precio + ".
+" + detalle +
+    "
+¿Podrían brindarme más información y ayudarme a coordinar una atención?";
   window.open("https://wa.me/51912639687?text=" + encodeURIComponent(mensaje), "_blank");
 }
 
 function buscarProductos() {
+  aplicarFiltros();
+}
+
+function filtrarCategoria(categoria) {
+  categoriaActual = categoria;
+  document.querySelectorAll(".filtro").forEach(b => b.classList.toggle("activo", b.dataset.filtro === categoria));
+  aplicarFiltros();
+}
+
+function aplicarFiltros() {
   const texto = document.getElementById("buscador").value.toLowerCase().trim();
   document.querySelectorAll(".producto").forEach(producto => {
-    producto.style.display = producto.dataset.nombre.includes(texto) ? "" : "none";
+    const coincideTexto = (producto.dataset.nombre + " " + producto.innerText).toLowerCase().includes(texto);
+    const coincideCategoria = categoriaActual === "todos" ||
+      (categoriaActual === "favoritos" ? favoritos.includes(producto.dataset.nombre) : producto.dataset.categoria === categoriaActual);
+    producto.style.display = coincideTexto && coincideCategoria ? "" : "none";
   });
 }
+
+function inicializarFavoritos() {
+  document.querySelectorAll(".producto").forEach(producto => {
+    const nombre = producto.dataset.nombre;
+    const boton = document.createElement("button");
+    boton.className = "fav-btn";
+    boton.type = "button";
+    boton.textContent = favoritos.includes(nombre) ? "♥" : "♡";
+    boton.classList.toggle("es-favorito", favoritos.includes(nombre));
+    boton.setAttribute("aria-label", "Añadir o quitar de favoritos");
+    boton.addEventListener("click", () => {
+      if (favoritos.includes(nombre)) favoritos = favoritos.filter(x => x !== nombre);
+      else favoritos.push(nombre);
+      localStorage.setItem("byteforce_favoritos", JSON.stringify(favoritos));
+      boton.textContent = favoritos.includes(nombre) ? "♥" : "♡";
+      boton.classList.toggle("es-favorito", favoritos.includes(nombre));
+      mostrarToast(favoritos.includes(nombre) ? "Añadido a favoritos" : "Quitado de favoritos");
+      if (categoriaActual === "favoritos") aplicarFiltros();
+    });
+    producto.appendChild(boton);
+  });
+}
+
+function alternarTema() {
+  document.body.classList.toggle("dark");
+  const oscuro = document.body.classList.contains("dark");
+  localStorage.setItem("byteforce_tema", oscuro ? "dark" : "light");
+  document.getElementById("themeToggle").textContent = oscuro ? "☀" : "☾";
+}
+
+function asesorar() {
+  const uso = document.getElementById("uso").value;
+  const presupuesto = document.getElementById("presupuesto").value;
+  const mensaje = "Hola BYTEFORCE, quisiera asesoría para elegir una PC." +
+    "
+Uso principal: " + uso +
+    "
+Presupuesto aproximado: " + presupuesto +
+    "
+¿Qué configuración me recomiendan?";
+  window.open("https://wa.me/51912639687?text=" + encodeURIComponent(mensaje), "_blank");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  inicializarFavoritos();
+  if (localStorage.getItem("byteforce_tema") === "dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeToggle").textContent = "☀";
+  }
+  actualizarCarrito();
+});
+
+
+function ejecutarRadar() {
+  const problema = document.querySelector('input[name="radarProblema"]:checked').value;
+  const ram = document.getElementById("radarRam").value;
+  const disco = document.getElementById("radarDisco").value;
+  const edad = document.getElementById("radarEdad").value;
+  const resultado = document.getElementById("radarResultado");
+  let titulo = "Tu siguiente mejora empieza con un diagnóstico";
+  let prioridad = "";
+  let plan = [];
+  let motivo = "";
+
+  if (problema === "temperatura") {
+    titulo = "Primero: revisa la temperatura";
+    prioridad = "Mantenimiento preventivo y revisión térmica";
+    motivo = "El calor excesivo puede provocar pérdida de rendimiento, ruido y apagados inesperados.";
+    plan = ["Solicitar limpieza interna y revisión de ventilación.", "Comprobar ventiladores y estado del sistema de refrigeración.", "Evitar exigir el equipo hasta descartar temperaturas peligrosas."];
+  } else if (problema === "juegos") {
+    titulo = "Optimiza tu experiencia de juego";
+    prioridad = "Revisión de GPU, procesador y memoria";
+    motivo = "Los FPS dependen de varios componentes y de la configuración del juego; con estos datos no es posible señalar una pieza exacta.";
+    plan = [ram === "4" || ram === "8" ? "Evaluar si ampliar la RAM a 16 GB es conveniente para tus juegos." : "Comprobar uso de RAM mientras juegas.", "Revisar modelo de tarjeta gráfica, procesador, temperaturas y resolución.", "Actualizar controladores y revisar ajustes gráficos antes de comprar componentes."];
+  } else if (problema === "bloqueos") {
+    titulo = "Vamos a encontrar la causa de los bloqueos";
+    prioridad = ram === "4" || ram === "8" ? "Revisar memoria RAM y almacenamiento" : "Diagnóstico de hardware y sistema";
+    motivo = "Los bloqueos pueden deberse a memoria, disco, temperatura, controladores o fallos del sistema.";
+    plan = [ram === "4" || ram === "8" ? "Comprobar consumo de memoria y evaluar una ampliación de RAM." : "Ejecutar pruebas de memoria y revisar procesos en segundo plano.", disco === "hdd" ? "Revisar el estado del disco duro; un HDD deteriorado puede causar pausas." : "Comprobar la salud del SSD y el espacio libre.", "Realizar un diagnóstico de hardware y software antes de reemplazar piezas."];
+  } else if (problema === "espacio") {
+    titulo = "Recupera espacio y agilidad";
+    prioridad = "Ampliación o reorganización del almacenamiento";
+    motivo = "Un disco casi lleno puede dificultar actualizaciones y afectar el funcionamiento diario.";
+    plan = ["Revisar cuánto espacio queda y qué archivos ocupan más.", disco === "hdd" ? "Valorar un SSD de mayor capacidad como mejora." : "Evaluar un SSD de mayor capacidad si el actual está cerca del límite.", "Respaldar tus archivos importantes antes de cualquier cambio."];
+  } else {
+    titulo = "Tu PC necesita una puesta a punto";
+    prioridad = disco === "hdd" ? "Evaluar el cambio de HDD a SSD" : (ram === "4" || ram === "8" ? "Evaluar una ampliación de memoria RAM" : "Revisión general de rendimiento");
+    motivo = disco === "hdd" ? "Si el sistema operativo está instalado en un HDD, pasar a un SSD suele mejorar notablemente los tiempos de arranque y apertura." : (ram === "4" || ram === "8" ? "La memoria disponible puede quedarse corta si abres muchas aplicaciones al mismo tiempo." : "Hay varias causas posibles: programas de inicio, almacenamiento, temperatura o estado del sistema.");
+    plan = [disco === "hdd" ? "Consultar por un SSD y la migración segura de tus datos." : "Revisar programas de inicio y estado del almacenamiento.", ram === "4" || ram === "8" ? "Comprobar compatibilidad antes de ampliar la RAM." : "Revisar procesos y consumo de recursos.", "Realizar mantenimiento preventivo si el equipo lleva tiempo sin revisión."];
+  }
+
+  if (edad === "6") plan.push("Por la antigüedad del equipo, conviene comprobar primero la salud de sus componentes antes de invertir.");
+  const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  resultado.classList.add("has-result");
+  resultado.innerHTML = `
+    <div class="radar-orbit"><span>BF</span></div>
+    <div class="radar-placeholder-title">${escapeHTML(titulo)}</div>
+    <p>Lectura preliminar basada en tus respuestas. No es un diagnóstico físico del equipo.</p>
+    <div class="radar-priority"><strong>🎯 PRIORIDAD RECOMENDADA</strong>${escapeHTML(prioridad)}<p style="margin-top:8px">${escapeHTML(motivo)}</p></div>
+    ${plan.map((item,i)=>`<div class="radar-next"><b>Paso ${i+1}.</b> ${escapeHTML(item)}</div>`).join("")}
+    <p class="radar-disclaimer">Este radar orienta; BYTEFORCE debe revisar el equipo y confirmar compatibilidad antes de recomendar compras o reparaciones.</p>
+    <a class="btn radar-wa" id="radarWhatsapp" href="#" target="_blank" rel="noopener">Enviar mi resultado a BYTEFORCE por WhatsApp ↗</a>
+  `;
+  const problemaTexto = document.querySelector('input[name="radarProblema"]:checked').parentElement.innerText.trim();
+  const ramTexto = document.getElementById("radarRam").selectedOptions[0].text;
+  const discoTexto = document.getElementById("radarDisco").selectedOptions[0].text;
+  const edadTexto = document.getElementById("radarEdad").selectedOptions[0].text;
+  const mensaje = `Hola BYTEFORCE. Hice el Radar de rendimiento y quisiera una revisión.\nProblema: ${problemaTexto}\nRAM: ${ramTexto}\nAlmacenamiento: ${discoTexto}\nAntigüedad: ${edadTexto}\nResultado orientativo: ${prioridad}\n¿Pueden ayudarme a confirmar el diagnóstico y el presupuesto?`;
+  document.getElementById("radarWhatsapp").href = "https://wa.me/51912639687?text=" + encodeURIComponent(mensaje);
+}
+
 </script>
 </body>
 </html>
