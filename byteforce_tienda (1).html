@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTEFORCE | Tienda de tecnología</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f3f6fa;color:#172033}
+header{background:#fff;padding:14px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:3px solid #dce8f2;position:sticky;top:0;z-index:10}
+.logo img{width:190px;max-height:70px;object-fit:contain;display:block}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#172033;text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:#1684bd}
+.hero{padding:85px 20px;text-align:center;color:#fff;background:linear-gradient(120deg,#101d35,#12618b)}
+.hero h1{font-size:clamp(32px,5vw,48px);margin-bottom:14px}
+.hero p{font-size:18px;margin:8px auto 24px;max-width:700px;line-height:1.5}
+.btn{display:inline-block;background:#1389c4;color:white;border:0;border-radius:7px;padding:12px 19px;text-decoration:none;font-weight:bold;cursor:pointer}
+.btn:hover{background:#086b9e}
+section{padding:55px 6%}
+.titulo{text-align:center;font-size:30px;margin-bottom:28px}
+.subtitulo{text-align:center;color:#64748b;margin:-15px auto 28px}
+.busqueda{display:block;width:min(100%,450px);padding:13px 15px;margin:0 auto 28px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+.productos,.servicios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.producto{background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px #10243a12;text-align:center;padding-bottom:20px;transition:.2s}
+.producto:hover{transform:translateY(-4px)}
+.producto img{width:100%;height:185px;object-fit:cover;background:#e2e8f0;display:block}
+.producto h3{margin:16px 10px 7px}
+.producto .descripcion{font-size:14px;color:#64748b;min-height:35px;padding:0 12px}
+.precio{color:#087eae;font-size:21px;font-weight:bold;margin:12px}
+.producto .btn{margin-top:4px}
+.servicios{background:#e7f3fa}
+.servicio{background:#fff;border-radius:12px;padding:25px;text-align:center;box-shadow:0 3px 12px #10243a0d}
+.icono{font-size:42px;margin-bottom:12px}
+.servicio h3{margin-bottom:10px}
+.servicio p{color:#526174;line-height:1.5;min-height:65px}
+.servicio strong{display:block;margin:14px 0;color:#087eae;font-size:19px}
+.carrito{background:#fff;border-radius:12px;padding:24px;max-width:760px;margin:auto;box-shadow:0 4px 15px #10243a12}
+.item-carrito{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #e2e8f0}
+.eliminar{background:#dc4545;color:#fff;border:0;padding:7px 10px;border-radius:5px;cursor:pointer}
+.total{text-align:right;font-size:23px;font-weight:bold;margin:22px 0}
+.contacto{background:#101d35;color:#fff;text-align:center}
+.contacto p{margin:12px}
+footer{background:#081222;color:#dbeafe;text-align:center;padding:20px;line-height:1.7}
+.vacio{text-align:center;color:#64748b;padding:14px}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}nav a{font-size:13px}.hero{padding:65px 18px}section{padding:42px 5%}.titulo{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio" aria-label="BYTEFORCE inicio"><img src="data:image/webp;base64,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" alt="BYTEFORCE"></a>
+  <nav>
+    <a href="#inicio">Inicio</a><a href="#productos">Productos</a>
+    <a href="#servicios">Servicio técnico</a>
+    <a href="#carrito">🛒 Carrito (<span id="contador">0</span>)</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <h1>Bienvenido a BYTEFORCE</h1>
+  <p>Tu espacio de tecnología. Encuentra accesorios y componentes para PC, además de servicios técnicos para mantener tus equipos en buen estado.</p>
+  <a href="#productos" class="btn">Ver productos</a>
+</div>
+
+<section id="productos">
+  <h2 class="titulo">💻 Productos para tu PC</h2>
+  <p class="subtitulo">Explora nuestro catálogo de accesorios y componentes.</p>
+  <input class="busqueda" id="buscador" type="search" placeholder="Buscar un producto..." oninput="buscarProductos()">
+  <div class="productos" id="lista-productos">
+    <article class="producto" data-nombre="teclado gamer rgb">
+      <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80" alt="Teclado para computadora">
+      <h3>Teclado Gamer RGB</h3><div class="descripcion">Teclado para jugar y trabajar.</div><div class="precio">S/ 85.00</div>
+      <button class="btn" onclick="agregar('Teclado Gamer RGB',85)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="mouse gamer">
+      <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=700&q=80" alt="Mouse para computadora">
+      <h3>Mouse Gamer</h3><div class="descripcion">Mouse cómodo y preciso.</div><div class="precio">S/ 45.00</div>
+      <button class="btn" onclick="agregar('Mouse Gamer',45)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="audifonos gamer">
+      <img src="https://placehold.co/700x400/e2e8f0/172033?text=Audifonos+Gamer" alt="Audífonos gamer" onerror="this.onerror=null;this.src='https://placehold.co/700x400/e2e8f0/172033?text=Audifonos+Gamer'">
+      <h3>Audífonos Gamer</h3><div class="descripcion">Audífonos para juegos y llamadas.</div><div class="precio">S/ 75.00</div>
+      <button class="btn" onclick="agregar('Audífonos Gamer',75)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="memoria ram 8gb">
+      <img src="https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=700&q=80" alt="Memoria RAM">
+      <h3>Memoria RAM 8GB</h3><div class="descripcion">Componente para ampliar memoria.</div><div class="precio">S/ 110.00</div>
+      <button class="btn" onclick="agregar('Memoria RAM 8GB',110)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="disco ssd 480gb">
+      <img src="https://images.unsplash.com/photo-1597872200969-2b65d?auto=format&fit=crop&w=700&q=80" alt="Unidad de almacenamiento SSD" onerror="this.onerror=null;this.src='https://placehold.co/700x400/e2e8f0/172033?text=Disco+SSD'">
+      <h3>Disco SSD 480GB</h3><div class="descripcion">Almacenamiento para tu computadora.</div><div class="precio">S/ 145.00</div>
+      <button class="btn" onclick="agregar('Disco SSD 480GB',145)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="monitor led 22 pulgadas">
+      <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80" alt="Monitor de computadora">
+      <h3>Monitor LED 22"</h3><div class="descripcion">Pantalla para estudio y trabajo.</div><div class="precio">S/ 390.00</div>
+      <button class="btn" onclick="agregar('Monitor LED 22 pulgadas',390)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="parlantes pc">
+      <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80" alt="Parlantes de audio">
+      <h3>Parlantes para PC</h3><div class="descripcion">Audio para música y contenido multimedia.</div><div class="precio">S/ 55.00</div>
+      <button class="btn" onclick="agregar('Parlantes para PC',55)">Agregar al carrito</button>
+    </article>
+    <article class="producto" data-nombre="camara webcam hd">
+      <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=700&q=80" alt="Cámara web">
+      <h3>Cámara Web HD</h3><div class="descripcion">Cámara para videollamadas y clases.</div><div class="precio">S/ 95.00</div>
+      <button class="btn" onclick="agregar('Cámara Web HD',95)">Agregar al carrito</button>
+    </article>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <h2 class="titulo">🔧 Servicio técnico</h2>
+  <p class="subtitulo">Soluciones para el cuidado y funcionamiento de tus equipos.</p>
+  <div class="servicios-grid">
+    <article class="servicio"><div class="icono">🖥️</div><h3>Mantenimiento de PC</h3><p>Limpieza interna y mantenimiento preventivo de computadoras.</p><strong>S/ 50.00</strong><button class="btn" onclick="contratarServicio('Mantenimiento de PC', 'S/ 50.00', 'Quiero solicitar una limpieza interna y mantenimiento preventivo de mi computadora.')">Solicitar servicio</button></article>
+    <article class="servicio"><div class="icono">💿</div><h3>Formateo de PC</h3><p>Instalación del sistema operativo, programas y controladores.</p><strong>S/ 60.00</strong><button class="btn" onclick="contratarServicio('Formateo de PC', 'S/ 60.00', 'Necesito formatear mi computadora e instalar el sistema operativo, programas y controladores. Quisiera coordinar el servicio.')">Solicitar servicio</button></article>
+    <article class="servicio"><div class="icono">🛠️</div><h3>Reparación de PC</h3><p>Diagnóstico y solución de problemas de hardware y software.</p><strong>Desde S/ 40.00</strong><button class="btn" onclick="contratarServicio('Reparación de PC', 'Desde S/ 40.00', 'Mi computadora presenta una falla. Quisiera solicitar un diagnóstico y conocer cómo podemos solucionar el problema.')">Solicitar servicio</button></article>
+    <article class="servicio"><div class="icono">⚙️</div><h3>Ensamblaje de PC</h3><p>Armado y configuración de computadoras personalizadas.</p><strong>Desde S/ 100.00</strong><button class="btn" onclick="contratarServicio('Ensamblaje de PC', 'Desde S/ 100.00', 'Estoy interesado en armar una computadora personalizada. Quisiera recibir asesoría sobre los componentes y coordinar el ensamblaje.')">Solicitar servicio</button></article>
+  </div>
+</section>
+
+<section id="carrito">
+  <h2 class="titulo">🛒 Mi carrito de compras</h2>
+  <div class="carrito">
+    <div id="contenido-carrito" class="vacio">Tu carrito está vacío.</div>
+    <div class="total">Total: S/ <span id="total">0.00</span></div>
+    <button class="btn" onclick="comprar()">Realizar pedido por WhatsApp</button>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2 class="titulo">Contáctanos</h2>
+  <p>¿Necesitas un producto o servicio técnico? ¡Estamos para ayudarte!</p>
+  <p>📍 Ubicación: San Martín de Porres - Lima</p>
+  <p>📱 WhatsApp: 912 639 687</p>
+  <br>
+  <a class="btn" href="https://wa.me/51912639687" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 BYTEFORCE - Tienda virtual de artículos para PC.</p>
+  <p>Calidad, tecnología y servicio a tu alcance.</p>
+</footer>
+
+<script>
+let carrito = [];
+
+function agregar(nombre, precio) {
+  carrito.push({nombre, precio});
+  actualizarCarrito();
+}
+
+function actualizarCarrito() {
+  const contenido = document.getElementById("contenido-carrito");
+  let suma = 0;
+  contenido.innerHTML = "";
+
+  if (carrito.length === 0) {
+    contenido.textContent = "Tu carrito está vacío.";
+    contenido.className = "vacio";
+  } else {
+    contenido.className = "";
+    carrito.forEach((producto, index) => {
+      suma += producto.precio;
+      const fila = document.createElement("div");
+      fila.className = "item-carrito";
+      const nombre = document.createElement("span");
+      nombre.textContent = producto.nombre + " - S/ " + producto.precio.toFixed(2);
+      const boton = document.createElement("button");
+      boton.className = "eliminar";
+      boton.textContent = "Quitar";
+      boton.onclick = () => eliminar(index);
+      fila.append(nombre, boton);
+      contenido.appendChild(fila);
+    });
+  }
+
+  document.getElementById("total").textContent = suma.toFixed(2);
+  document.getElementById("contador").textContent = carrito.length;
+}
+
+function eliminar(index) {
+  carrito.splice(index, 1);
+  actualizarCarrito();
+}
+
+function comprar() {
+  if (carrito.length === 0) {
+    alert("Primero agrega productos al carrito.");
+    return;
+  }
+  let suma = 0;
+  let mensaje = "Hola BYTEFORCE, deseo realizar este pedido:\n";
+  carrito.forEach(producto => {
+    mensaje += "- " + producto.nombre + ": S/ " + producto.precio.toFixed(2) + "\n";
+    suma += producto.precio;
+  });
+  mensaje += "\nTotal: S/ " + suma.toFixed(2);
+  window.open("https://wa.me/51912639687?text=" + encodeURIComponent(mensaje), "_blank");
+}
+
+function contratarServicio(nombre, precio, detalle) {
+  const mensaje = "Hola BYTEFORCE, estoy interesado(a) en el servicio: " + nombre +
+    ".\nPrecio publicado: " + precio +
+    ".\n" + detalle +
+    "\n¿Podrían brindarme más información y ayudarme a coordinar una atención?";
+  window.open("https://wa.me/51912639687?text=" + encodeURIComponent(mensaje), "_blank");
+}
+
+function buscarProductos() {
+  const texto = document.getElementById("buscador").value.toLowerCase().trim();
+  document.querySelectorAll(".producto").forEach(producto => {
+    producto.style.display = producto.dataset.nombre.includes(texto) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
